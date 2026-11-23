@@ -14,3 +14,5 @@ npm run dev      # http://localhost:5173
 npm test         # timeline tests
 npm run build    # static site in dist/
 ```
+
+Deployed at https://physio.esmcelroy.ca (homelab, behind Authelia). Issues are tracked with [beads](https://github.com/steveyegge/beads): `bd ready`.
