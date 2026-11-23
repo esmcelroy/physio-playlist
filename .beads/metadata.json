@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "physio",
+  "project_id": "27e987eb-e7ca-4afa-ae4b-1a36aad786d4"
+}
