@@ -7,6 +7,8 @@ export default defineConfig({
     svelte(),
     VitePWA({
       registerType: 'autoUpdate',
+      // The site is behind Authelia; send the session cookie when fetching the manifest.
+      useCredentials: true,
       workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'] },
       manifest: {
         name: 'Physio Playlist',
