@@ -104,7 +104,7 @@ Configure a confidential authorization-code client with PKCE S256 and
 `client_secret_post`, scopes `openid email profile`, signed ID tokens and verified
 email claims. After startup, read the public `/api/auth-config` response and
 register `https://APP_DOMAIN/api/auth/callback/<oidc.id>` exactly at the provider.
-Do not guess the ID. See [the account documentation](../../README.md#add-optional-oidc-login)
+Do not guess the ID. See [the authentication guide](../../docs/configuration.md#add-optional-oidc-login)
 for provider requirements, explicit linking and recovery semantics. Existing
 trusted-proxy users require the documented authenticated enrollment flow;
 copying a database and enabling signup is not an enrollment mechanism.
