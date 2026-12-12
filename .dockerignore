@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.amp
+.beads
+.data
+.env
+.env.*
+**/.env
+**/.env.*
+**/backups
+**/.maintenance.lock
+**/__pycache__

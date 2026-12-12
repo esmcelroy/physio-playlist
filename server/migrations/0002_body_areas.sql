@@ -1,0 +1,1 @@
+ALTER TABLE "stretches" ADD COLUMN "body_areas" text[] DEFAULT '{}'::text[] NOT NULL;

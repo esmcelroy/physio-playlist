@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light dark;
+  /* Tokens from the Google Stitch "Physio Playlist" design system. */
+  --bg: #f7f5f0;
+  --card: #ffffff;
+  --sunken: #f0eee9;
+  --text: #1f2923;
+  --muted: #5f7466;
+  --line: #e7e3da;
+  --accent: #285a3f;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(40, 90, 63, 0.12);
+  --rest: #c26a18;
+  --rest-soft: rgba(194, 106, 24, 0.12);
+  --danger: #ba1a1a;
+  --shadow: 0 4px 20px -2px rgba(31, 41, 35, 0.04), 0 2px 6px -1px rgba(31, 41, 35, 0.02);
+  --shadow-float: 0 12px 32px -4px rgba(31, 41, 35, 0.08), 0 4px 12px -2px rgba(31, 41, 35, 0.04);
+  --radius: 16px;
+  --font: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121614;
+    --card: #1b211e;
+    --sunken: #161b18;
+    --text: #e8ece9;
+    --muted: #9aaea0;
+    --line: #2c3430;
+    --accent: #6fbf93;
+    --accent-text: #0b1a12;
+    --accent-soft: rgba(111, 191, 147, 0.16);
+    --rest: #e6a35c;
+    --rest-soft: rgba(230, 163, 92, 0.16);
+    --danger: #ef8a80;
+    --shadow: none;
+    --shadow-float: 0 12px 32px -4px rgba(0, 0, 0, 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  min-height: 48px;
+  font-weight: 600;
+  transition: transform 0.1s;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+button.danger {
+  color: var(--danger);
+}
+button.icon {
+  padding: 0.4rem 0.6rem;
+  min-width: 44px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.5rem 0.7rem;
+  min-height: 52px;
+}
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='number']:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input[type='number'] {
+  text-align: center;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chip {
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.65rem;
+  border-radius: 8px;
+  background: var(--sunken);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Small uppercase label, as in Stitch's label-caps. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A <label> wrapping a hidden file input, styled as a button. */
+.file-button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  min-height: 48px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}

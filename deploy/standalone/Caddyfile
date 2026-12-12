@@ -1,0 +1,42 @@
+{
+	email {$ACME_EMAIL}
+	# Avoid logging recovery/verification URLs even in proxy error messages.
+	log default {
+		level FATAL
+	}
+}
+
+{$APP_DOMAIN} {
+	header Strict-Transport-Security "max-age=31536000"
+	# No access log: paths and queries can contain one-time account tokens.
+	@media_upload {
+		method PUT
+		path_regexp ^/api/stretches/common/[^/]+/media$
+	}
+	handle @media_upload {
+		request_body {
+			max_size 26MB
+		}
+		reverse_proxy api:3000 {
+			header_up -Remote-*
+			header_up X-Physio-Client-IP {remote_host}
+		}
+	}
+	@api path /api /api/*
+	handle @api {
+		request_body {
+			max_size 1MB
+		}
+		reverse_proxy api:3000 {
+			header_up -Remote-*
+			header_up X-Physio-Client-IP {remote_host}
+			# Caddy overwrites X-Forwarded-* by default; do not configure trusted_proxies
+			# without also reviewing the auth client-IP trust boundary.
+		}
+	}
+	handle {
+		reverse_proxy web:8080 {
+			header_up -Remote-*
+		}
+	}
+}

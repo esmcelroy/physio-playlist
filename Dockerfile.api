@@ -1,0 +1,16 @@
+# The /api service. Node runs the TypeScript sources directly (type stripping),
+# so there is no build step; migrations in server/migrations run at startup.
+FROM node:24-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000
+COPY package.json package-lock.json ./
+# Auth's optional schema-generation peers are not needed by the running API.
+RUN npm ci --omit=dev --omit=optional --ignore-scripts && npm cache clean --force
+COPY server ./server
+COPY src/lib/types.ts ./src/lib/types.ts
+COPY src/lib/limits.ts ./src/lib/limits.ts
+# Opt in with MEDIA_DIR=/data/media and mount persistent storage there.
+RUN mkdir -p /data/media && chown 1000:1000 /data/media
+USER 1000
+EXPOSE 3000
+CMD ["node", "server/src/main.ts"]
