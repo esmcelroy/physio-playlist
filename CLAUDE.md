@@ -2,6 +2,8 @@
 
 This file provides instructions and context for AI coding agents working on this project.
 
+This repository and its beads are public. Never put a specific deployment, private hostnames, emails, internal infrastructure or operator notes in beads, commits or docs; track that work in the deployment's own repository.
+
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:1105d646 -->
 ## Beads Issue Tracker
 

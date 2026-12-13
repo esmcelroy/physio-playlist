@@ -2,6 +2,8 @@
 
 This project uses **bd** (beads) for issue tracking. Run `bd prime` for workflow context; `bd ready` lists available work.
 
+This repository and its beads are public. Never put a specific deployment, private hostnames, emails, internal infrastructure or operator notes in beads, commits or docs; track that work in the deployment's own repository.
+
 ## Commands
 
 ```sh
