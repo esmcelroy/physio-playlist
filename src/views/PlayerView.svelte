@@ -26,7 +26,11 @@
     step ? timeline.starts[player.index] + step.duration - player.position : 0,
   )
   const progress = $derived(step ? 1 - remaining / step.duration : 1)
-  const stretchCount = $derived(new Set(timeline.steps.map((s) => s.itemIndex)).size)
+  // One entry per routine item, in play order, for the stretch counter and the summary.
+  const stretchNames = [...new Map(timeline.steps.map((s) => [s.itemIndex, s.stretchName])).values()]
+  const stretchCount = stretchNames.length
+  const holdCount = timeline.steps.filter((s) => s.kind === 'hold').length
+  const done = $derived(player.status === 'done')
 
   function label(s: typeof step) {
     if (!s) return ''
@@ -48,16 +52,31 @@
       <h1>Routine cannot play yet</h1>
       <p role="alert">{timeline.error}</p>
     </section>
-  {:else if player.status === 'done' || !step}
-    <section class="now">
+  {:else if done || !step}
+    <section class="now complete">
       <span class="chip-phase"><span class="dot"></span>Done</span>
       <h1>Routine complete</h1>
-      <p class="muted mono">{formatDuration(timeline.total)} total</p>
+      <p class="muted">Nice work. That's everything for today.</p>
+      <dl class="stats">
+        <div><dt>Total</dt><dd class="mono">{formatDuration(timeline.total)}</dd></div>
+        <div><dt>Stretches</dt><dd class="mono">{stretchCount}</dd></div>
+        <div><dt>Holds</dt><dd class="mono">{holdCount}</dd></div>
+      </dl>
+      <ul class="done-list">
+        {#each stretchNames as name, i (i)}
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" fill="currentColor" /></svg>
+            {name}
+          </li>
+        {/each}
+      </ul>
     </section>
   {:else}
     <section class="now">
       {#if mediaId || mediaKey}<div class="media"><Media id={mediaId} {mediaKey} /></div>{/if}
       <span class="chip-phase"><span class="dot"></span>{label(step)}</span>
+      <!-- A rest step belongs to the stretch that comes after it. -->
+      {#if step.kind === 'rest'}<span class="eyebrow">Coming up</span>{/if}
       <h1>{step.stretchName}</h1>
       <div class="clock mono" aria-live="off">{formatDuration(Math.ceil(remaining))}</div>
       <div class="bar"><div style="width: {progress * 100}%"></div></div>
@@ -72,6 +91,12 @@
     </section>
   {/if}
 
+  {#if done}
+  <div class="finish">
+    <button class="primary" onclick={() => player.play()}>Play again</button>
+    <button onclick={onexit}>Back to routine</button>
+  </div>
+  {:else}
   <div class="controls">
     <button class="side" aria-label="Previous" onclick={() => player.prev()} disabled={player.status === 'ready'}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z" fill="currentColor" /></svg>
@@ -89,6 +114,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z" fill="currentColor" /></svg>
     </button>
   </div>
+  {/if}
 
   <footer>
     <label class="announce">
@@ -226,6 +252,64 @@
     gap: 0.6rem;
     font-size: 1.05rem;
     font-weight: 600;
+  }
+  .complete p {
+    margin: 0;
+  }
+  .stats {
+    width: 100%;
+    margin: 0.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 1rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow-float);
+  }
+  .stats div + div {
+    border-left: 1px solid var(--line);
+  }
+  .stats dt {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .stats dd {
+    margin: 0.2rem 0 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  .done-list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .done-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .done-list svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--accent);
+  }
+  .finish {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .finish button {
+    min-height: 56px;
+    font-size: 1.05rem;
   }
   .controls {
     display: flex;
